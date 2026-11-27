@@ -2,7 +2,7 @@
 
 Aktualizováno 27. 11. 2026.
 
-V `cards.csv` je 198 kartiček v češtině: 98 definic, 51 vět/tvrzení a 49 samostatných důkazů. Na výslovné přání uživatele byly všechny kartičky přečíslovány podle aktuálního pořadí řádků na `NMIN105-001` až `NMIN105-198`. Pořadí kapitol, obsah kartiček i přiřazení zdrojů zůstaly zachovány; nic nebylo smazáno. Převod původních ID na nová je uložen v `id_renaming.csv` (`OldID,NewID`).
+V `cards.csv` je 198 kartiček v češtině: 98 definic, 51 vět/tvrzení a 49 samostatných důkazů. Na výslovné přání uživatele byly všechny kartičky přečíslovány podle aktuálního pořadí řádků na `NMIN105-001` až `NMIN105-198`. Pořadí kapitol, obsah kartiček i přiřazení zdrojů zůstaly zachovány; nic nebylo smazáno.
 
 Každá kartička má referenci v `card_sources.csv` (`ID,Source`), včetně fyzických stran PDF počítaných od 1. Značky tvoří pouze typ (`Definice`, `Věta`, `Důkaz_věty`) a číslo kapitoly podle první číslice prezentace. Pole `Extra` nových kartiček rozlišuje výslovné zkouškové otázky od doplňujících tvrzení přednášek a uvádí upřesnění. „Doplňující“ neznamená vyloučené ze zkoušky: oficiální seznam sám není vyčerpávající.
 

@@ -41,7 +41,7 @@ Staženo 27. 11. 2026 z [webu přednášek Jiřího Fialy](https://kam.mff.cuni.
 
 ## Věty a důkazy doplněné 27. 11. 2026
 
-- Přidáno 51 větných a 49 samostatných důkazových kartiček (před přečíslováním ID `NMIN105-099` až `NMIN105-198`; převod na aktuální ID je v [id_renaming.csv](../id_renaming.csv)). Nové zdroje nebylo třeba stahovat. Reference uvádějí přednášku a případně související oficiální zkouškový okruh; počet stran se vztahuje k PDF, nikoli k postupně odkrývanému číslu slidu.
+- Přidáno 51 větných a 49 samostatných důkazových kartiček (před přečíslováním ID `NMIN105-099` až `NMIN105-198`). Nové zdroje nebylo třeba stahovat. Reference uvádějí přednášku a případně související oficiální zkouškový okruh; počet stran se vztahuje k PDF, nikoli k postupně odkrývanému číslu slidu.
 - Důkazy jsou zkráceně přepsány do strategie a formálního argumentu. U tvrzení, kde prezentace obsahuje jen obrázkový náznak nebo jednoduché pozorování, je argument rozepsán z jeho definic. `240-pie.pdf`, str. 10, zadává důkaz vzorce pro Eulerovu funkci jako úlohu: kartička jej odvozuje z principu inkluze a exkluze. Poznámka o otevřeném eulerovském tahu (`410-cesty.pdf`, str. 9) je obdobně odvozena pomocí pomocného vrcholu a věty o uzavřeném tahu. Nejde o další externí zdroje.
 - Malá Fermatova věta (`100-uvod.pdf`, str. 6) a Dilworthova věta (`530-usporadani.pdf`, str. 11) mají pouze větné kartičky; důkazy nejsou v dodaných materiálech. U Dilworthovy věty to prezentace uvádí výslovně.
 
