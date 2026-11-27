@@ -28,3 +28,7 @@ Důkazy mají zvlášť strategii a formální argument; jejich přední strana 
 Konvence pro skládání relací a eulerovské grafy zůstávají zachovány. Doplněné předpoklady a nepřesné formulace prezentací jsou popsány v `sources/README.md` a u dotčených kartiček. Zejména jsou ošetřeny nulové jmenovatele, krajní případy redukce skóre, konečnost orientované eulerovské věty a minimální počet bloků v rozkladech uspořádání.
 
 Ověřeno: striktní čtení obou CSV v UTF-8, správné počty polí, 198 unikátních ID i předních stran, reference právě pro každé ID, existence zdrojů a rozsahy jejich stran, pouze povolené značky, oddělovače a závorky MathJax, struktura všech 49 nových důkazů. Nové formulace a argumenty byly zkontrolovány vůči dodaným přednáškám a oficiálním otázkám. Obsah původních 98 definic nebyl upravován; změnila se pouze jejich ID podle převodní tabulky.
+
+## Obrácené kartičky
+
+Schéma `cards.csv`: `ID,Front,Back,Reversible?,Extra,Tags`. Sloupec `Reversible?` obsahuje `true` u 98 definic (rozpoznání pojmu z definice) a `false` u 51 vět a 49 důkazů. Jde o logickou značku vhodnosti obráceného zkoušení, nikoli o další typ nebo značku kartičky. Při přidání sloupce byly zachovány všechny původní hodnoty, pořadí, ID a reference. Ověřeno šest polí na řádek, unikátní ID a nezměněné přiřazení zdrojů.

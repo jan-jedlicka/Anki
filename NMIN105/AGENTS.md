@@ -1,12 +1,5 @@
 # NMIN105 – Discrete Mathematics
 
-## Language
-
-Create cards in Czech. Preserve the terminology and mathematical notation used in the lectures.
-
-## Objectives
-
-Prepare for the theoretical part of the exam.
 
 ## Source priority
 
@@ -38,3 +31,7 @@ Some presentations may be missing, as they are added sequentially. So if you are
 ## Tags
 
 Use only card type and chapter (indicated by the first number of the presentation) as tags.
+
+## Formatting
+- Use the default format with added Reversible?: ID, Front, Back, Reversible?, Extra, Tags
+  - Reversible is true for definitions, false for theorems and proofs

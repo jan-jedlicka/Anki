@@ -31,6 +31,7 @@
 
 - Use UTF-8 encoding.
 - Follow the workspace-wide CSV schema.
+- Create cards in Czech. Preserve the terminology and mathematical notation used in the lectures.
 - Use MathJax for mathematical expressions.
 - Use HTML for formatting supported by Anki.
 - Unless specified otherwise, use this template for cards: ID, Front, Back, Extra, Tags
