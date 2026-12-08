@@ -1,4 +1,4 @@
-ID,Front,Back,Reversible?,Extra,Tags
+ID,Front,Back,Add reverse,Extra,Tags
 NMIN105-001,<b>Definice:</b> Kdy celé číslo \(a\) dělí celé číslo \(b\)?,\(a\mid b\iff\exists c\in\mathbb Z:\ b=ac\).,true,Definice připouští také \(0\mid0\).,Definice 1
 NMIN105-002,"<b>Definice:</b> Kdy jsou celá čísla \(a,b\) kongruentní modulo \(n\)?","Pro \(n\in\mathbb Z,\ n\ge2\) platí \(a\equiv b\pmod n\iff n\mid(a-b)\).",true,,Definice 1
 NMIN105-003,<b>Věta:</b> Zformulujte tvrzení: Dirichletův princip.,"Pro každé konečné množiny \(A,B\) s \(|A|&gt;|B|\) neexistuje prosté zobrazení \(A\to B\).",false,Doplňující tvrzení z přednášky k přípravě na teorii.,Věta 1

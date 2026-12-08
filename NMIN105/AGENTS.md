@@ -33,5 +33,5 @@ Some presentations may be missing, as they are added sequentially. So if you are
 Use only card type and chapter (indicated by the first number of the presentation) as tags.
 
 ## Formatting
-- Use the default format with added Reversible?: ID, Front, Back, Reversible?, Extra, Tags
+- Use the default format with added Reversible?: ID, Front, Back, Add reverse, Extra, Tags
   - Reversible is true for definitions, false for theorems and proofs
