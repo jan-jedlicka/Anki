@@ -16,6 +16,8 @@ Some presentations may be missing, as they are added sequentially. So if you are
 ## Required card types
 
 - Definition (Definice)
+  - definitions are marked as such in the textbook ("Definice", THEY ARE NUMBERED), also underline what is the definition of
+  - think about whether the reverse makes sense (injective mapping can be easily recognised both ways, not so much something overly specific) 
 - Theorem, including all assumptions (Věta)
   - there should be an expandable html element (when the card is already revealed) explaining what would happen if one of these assumptions was broken (very briefly)
 - Theorem proof (Důkaz věty)
