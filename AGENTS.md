@@ -31,16 +31,15 @@
 
 - Use UTF-8 encoding.
 - Follow the workspace-wide CSV schema.
-- Create cards in Czech. Preserve the terminology and mathematical notation used in the lectures.
+- Create cards in Czech (unless explicitly specified otherwise). Preserve the terminology and mathematical notation used in the lectures.
 - Use MathJax for mathematical expressions.
 - Use HTML for formatting supported by Anki.
-- Unless specified otherwise, use this template for cards: ID, Front, Back, Extra, Tags
-  - ID format is <subject code>-<card number>, do not include card type as those may change
-  - Extra is meant for explaining finer details.
-  - sources are deliberately excluded, they are meant for a separate file
+- use the [default formatting](default_formatting.md) unless instructed not to, the default formatting can also be further specified in each deck to suit its needs 
+
 
 ## Validation
 
 - Check CSV validity and ID uniqueness.
 - Review newly created and modified cards for accuracy.
 - Summarize all changes and unresolved issues.
+

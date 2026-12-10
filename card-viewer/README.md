@@ -1,0 +1,13 @@
+# Local card browser
+
+From the Anki workspace, run:
+
+```sh
+python3 card-viewer/server.py
+```
+
+Open <http://localhost:1234/> to choose a deck, or go directly to <http://localhost:1234/NMAG111> or <http://localhost:1234/NMIN105>. The viewer automatically finds folders containing `cards.csv` and reads each CSV again when you reload. Stop it with Ctrl+C. To use another port, pass `--port 1235`.
+
+Python 3 is the only server dependency. MathJax is loaded from a CDN, so rendering formulas requires an internet connection. If it cannot load, the page displays the formulas as source text. Card fields are treated as trusted local HTML. The viewer binds only to localhost and never changes the deck CSVs. Enter a review note to mark a card. Notes save when you move to another card, change the search, press Ctrl+Enter (Command+Enter on macOS). Clear the field and save or move to another card to remove its mark. Notes persist in `card-viewer/feedback.json`, organized by deck and card ID with UTC update timestamps, so agents can read them when reviewing cards. Saving an edited note replaces the previous note for that card.
+
+The front, back, extra information, and review note are visible together. Use **Left/Right Arrow** to move between cards, **/** to focus search, **R** to focus the review note, and **Ctrl+Enter** (or **Command+Enter** on macOS) to save it. Arrow shortcuts do not run while typing. Tab reaches the review note first and Next second; after moving to another card, focus returns to its review note. If saving fails, the current card and its note remain in place.

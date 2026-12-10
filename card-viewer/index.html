@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card browser</title>
+  <link rel="stylesheet" href="/style.css">
+  <script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]}, options: {enableMenu: false}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="document.documentElement.classList.add('math-unavailable')"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap top"><a href="/" class="brand">Card browser</a><span>Local deck preview</span></div></header>
+  <main class="wrap">
+    <div id="math-warning" role="status">MathJax could not load. Formulas are shown as source; connect to the internet and reload.</div>
+    <div id="app" aria-live="polite">Loading decks…</div>
+  </main>
+</body>
+</html>
