@@ -1,9 +1,13 @@
 # NMMA101 – pokrytí
 
-Balíček obsahuje 74 kartiček: vybrané definice a věty z kapitol 1–4 přednáškového přehledu a devět důkazů. Kapitoly ani zkouška nejsou pokryty úplně; důkazy k dalším větám dosud chybí.
+Balíček obsahuje 161 kartiček: 47 definic, 54 vět, 51 důkazů a 9 kartiček se vzorci. Pokrývá vybrané definice a všechny očíslované věty z místního přednáškového přehledu `prednaska.pdf`, včetně posloupností, funkcí, elementárních funkcí, derivací a Taylorova polynomu. K větám označeným L nebo T jsou připojeny důkazy; tři věty označené BD (u exponenciály „zatím BD“) důkaz nemají. Základy komplexních čísel doplňuje materiál MFF k prosemináři, protože jsou uvedeny v sylabu.
 
-Důkaz existence n-té odmocniny je odvozen z vlastnosti suprema a rozkladu rozdílu mocnin: přednáška větu označuje BD (bez důkazu), skripta na uvedené straně odmocninu zavádějí jako inverzní funkci. Důkaz Bolzano-Cauchyovy podmínky používá vybranou konvergentní podposloupnost; skripta uvádějí jiný postup přes limes inferior a superior.
+## Omezení a rozdíly
 
-U definice limity funkce je třeba rozlišit případy, kdy bod není hromadným bodem definičního oboru: zápis v přednáškovém přehledu implicitně předpokládá, že je funkce definována na příslušném prstencovém okolí.
-
-Podle [sylabu SIS](sources/sylabus.md) zůstávají značně neúplné elementární funkce, derivace a Taylorův polynom; většina vět také dosud nemá důkazovou kartičku. Přednáškové formulace se u vět o střední hodnotě vztahují i na některé nevlastní derivace, zatímco zde uvedené Rolleova a Lagrangeova věta uvádějí běžný případ vlastních derivací.
+- Konečný oficiální seznam zkouškových otázek nebyl nalezen; pokrytí konkrétní zkoušky tedy nelze potvrdit. Úvodní znalosti z logiky a množin jsou zpracovány výběrově podle přednáškového přehledu.
+- Přednášková definice limity funkce ponechává implicitní otázku definičního oboru: při libovolném oboru může být podmínka splněna prázdně, není-li bod hromadným bodem oboru. Věty v přehledu předpokládají definovanost na příslušném prstencovém okolí.
+- Přednášková Fermatova věta zmiňuje lokální extrém na množině bez výslovného předpokladu okolí. Kartička doplňuje vnitřní bod definičního oboru; jde o užší formulaci nutnou pro uvedený důkaz.
+- Přednáškové l’Hospitalovo pravidlo ponechává definovanost podílu derivací na okolí implicitní a píše pravou limitu i pro bod +∞, pro který pravé okolí ve své definici nezavádí. Kartička tuto první podmínku vysvětluje; případ +∞ zprava zůstává nejasností zdroje.
+- Přednáškový přehled u Taylorových řad nevypisuje obory konvergence. U logaritmu, arkustangens a obecné mocniny karty uvádějí bezpečný společný rozsah |x| < 1, nikoli úplnou analýzu krajních bodů.
+- Důkaz n-té odmocniny byl odstraněn podle označení BD; ID NMMA101-061 je REMOVED. Důkaz nejlepší Taylorovy aproximace používá v indukčním kroku Lagrangeovu větu, zatímco skripta používají l’Hospitalovo pravidlo. Důkaz hustoty iracionálních čísel doplňuje skriptový důkaz hustoty racionálních čísel posunutím o √2. U funkční Bolzano-Cauchyovy podmínky je použit argument přes posloupnosti a Heineovu větu.
+- Věty o jednoznačnosti limity, limitě vybrané posloupnosti, uspořádání a dvou strážnících jsou v kartách i důkazech rozšířeny na nevlastní limity podle poznámky v přednášce.
