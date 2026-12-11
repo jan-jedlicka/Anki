@@ -7,3 +7,5 @@
 ## Tags
 
 ## Formatting
+
+- This textbook should have every theorem and definition properly named, so you can just reuse its names.

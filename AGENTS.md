@@ -49,6 +49,7 @@ CSV validity is a technical requirement, not a measure of flashcard quality.
 - When deleting a card, replace its source reference in `card_sources.csv` with `REMOVED`.
 - When deleting a card, remove its associated feedback after extracting any relevant rule proposals.
 - Keep questions unambiguous and answers self-contained.
+- Group closely related definitions when comparing them is useful; put each concept and its definition on a separate line. 
 - Validate consistency between `cards.csv` and `card_sources.csv` after every modification.
 
 ## Formatting
