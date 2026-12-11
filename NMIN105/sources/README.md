@@ -67,3 +67,11 @@ Staženo 27. 11. 2026 z [webu přednášek Jiřího Fialy](https://kam.mff.cuni.
 - [Ramseyovy věty](mares-ramsey.pdf) – Martin Mareš, [originál](https://mj.ucw.cz/papers/ramsey.pdf); text se věnuje zejména vícebarevné a silnějším verzím.
 - Marešovy ručně psané poznámky [Rovinné grafy](mares-rovinne.pdf) a [Barevnost a Platónská tělesa](mares-barveni.pdf), [stránka přednášky](https://mj.ucw.cz/vyuka/2526/dm/).
 - `700-Ramsey-vyber.pdf`, str. 1: grafová formulace nezavádí, zda hrany grafu odpovídají červené či modré barvě. Při červených hranách odpovídá červené klice klika grafu a modré klice nezávislá množina; pořadí parametrů v zapsané formulaci je pak opačné. Kartička používá jednoznačnou barevnou definici.
+
+## Revize matematické přesnosti
+
+- `410-cesty.pdf`, str. 9 a 18: eulerovský tah může být otevřený nebo uzavřený; eulerovský graf je zde souvislý graf s takovým tahem. Sudé stupně charakterizují uzavřený tah, právě dva liché stupně vynucují otevřený tah.
+- `320-veliciny.pdf`, str. 5–7, dovoluje nekonečnou množinu elementárních jevů, ale nerozlišuje podmíněnou a absolutní konvergenci řady. Kartičky při konečné střední hodnotě výslovně používají absolutní konvergenci, aby součet přes spočetnou množinu a linearita nezávisely na pořadí.
+- `650-rovinne.pdf`, str. 7: Eulerův argument omezuje možné dvojice (stupeň vrcholu, počet hran stěny) na pět, ale geometrickou existenci a jednoznačnost těles nerozvádí. Důkazová kartička tento rozdíl přiznává; úplný geometrický důkaz klasifikace z přednášky nebyl ověřen.
+
+- [Classification of Platonic Solids](platonic-classification-mittelholzer.pdf) – A. Mittelholzer, ETH Zürich, 2024, [originál](https://people.math.ethz.ch/~acannas/Student_Papers/BSc_Theses/2024_bsc_mittelholzer_classification_of_platonic_solids.pdf). Str. 17–21 a 41–50: geometrická klasifikace až na podobnost, její strategie a konstrukce těles; jako pomocné výsledky používá mimo jiné Cauchyovu větu o rigiditě. Jde o doplňkový zdroj, ne o prokázaný obsah dané přednášky.

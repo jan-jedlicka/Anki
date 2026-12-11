@@ -60,6 +60,8 @@ CSV validity is a technical requirement, not a measure of flashcard quality.
 - Use MathJax for mathematical expressions.
 - Use HTML for formatting supported by Anki.
 - use the [default formatting](default_formatting.md) unless instructed not to, the default formatting can also be further specified in each deck to suit its needs 
+- Where pedagogically useful, precede the formal statement of a theorem with a brief explanation of its intuitive meaning or significance.
+- Ensure that the formal proof establishes the entire statement presented on the front of the card, including all directions of equivalence and claims of existence or uniqueness.
 
 
 ## Validation
