@@ -1,5 +1,7 @@
 # Zdroje NMIN105
 
+Aktuální balíček obsahuje pouze čtyři ukázkové kartičky po resetu ID; níže uvedené počty a popisy předchozího balíčku jsou historické. Aktuální stav je v `../coverage.md`.
+
 Staženo 27. 11. 2026 z [webu přednášek Jiřího Fialy](https://kam.mff.cuni.cz/~fiala/DM/).
 
 ## Prezentace – úplné verze

@@ -38,7 +38,7 @@ Implement a rule proposal only after explicit user approval.
 - Do not rewrite, reorganise or reformat unrelated instructions.
 - Remove the proposal from `rule_proposals.md` once the approved rule has been implemented.
 - Correct the affected cards in accordance with the approved rule.
-- Check other cards for the same systematic problem.
+- Check other cards for the same systematic problem and if so, fix it.
 
 ## 4. Feedback resolution
 

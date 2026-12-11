@@ -33,6 +33,7 @@ Use only card type (definice, věta etc.) and chapter (1, 2, 3 etc.) as tags.
   - Extra explains the subject, not the card’s role or exam status. It is specified furher in card types.
   - sources are deliberately excluded, they are meant for a separate file
   - Definition fronts should name the concept without revealing its setup, unless needed for clarity.
+  - Definition answers should start with an intuitive explanation, followed by the formal definition in a separate paragraph.
 
 ## Card ordering
 
