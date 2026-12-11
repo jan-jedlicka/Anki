@@ -74,10 +74,11 @@ async function start() {
 
   async function move(offset) {
     if (busy || index + offset < 0 || index + offset >= cards.length) return;
+    const focusNote = document.activeElement === previous || document.activeElement === next;
     if (!(await saveCurrent())) return;
     index += offset;
     render();
-    card.querySelector('textarea')?.focus();
+    if (focusNote) card.querySelector('textarea')?.focus();
   }
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
@@ -100,6 +101,11 @@ async function start() {
   });
   document.addEventListener('keydown', event => {
     const target = event.target;
+    if (event.key === 'Escape' && target.matches('#review-note')) {
+      event.preventDefault();
+      target.blur();
+      return;
+    }
     if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key === 'Enter' && target.matches('#review-note')) {
       event.preventDefault();
       saveCurrent();

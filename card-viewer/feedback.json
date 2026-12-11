@@ -7,6 +7,26 @@
     "NMAG111-002": {
       "note": "not a real definition",
       "updated_at": "2026-12-10T14:39:24.073381+00:00"
+    },
+    "NMAG111-012": {
+      "note": "The extras are meant for things to improve the understanding of the subject, \"Předpokládaná znalost; kapitola 1 se samostatně nezkouší.\" should not be in there\n\nalso i think that in the textbook complex numbers are written in a different font that indicates it as an interesting fact rather than anything from the subject",
+      "updated_at": "2026-12-11T10:24:53.324761+00:00"
+    },
+    "NMAG111-017": {
+      "note": "The extras are meant for things to improve the understanding of the subject, not the role of the card in the deck\n\nalso i think that in the textbook complex numbers are written in a different font that indicates it as an interesting fact rather than anything from the subject",
+      "updated_at": "2026-12-11T10:25:03.549849+00:00"
+    },
+    "NMAG111-020": {
+      "note": "the same extra & not neccessary issue",
+      "updated_at": "2026-12-11T10:25:31.883173+00:00"
+    },
+    "NMAG111-021": {
+      "note": "the same extra & not neccessary issue",
+      "updated_at": "2026-12-11T10:25:38.977815+00:00"
+    },
+    "NMAG111-026": {
+      "note": "the same extra & not neccessary issue",
+      "updated_at": "2026-12-11T10:25:41.610597+00:00"
     }
   }
 }
