@@ -32,3 +32,12 @@ Use only card type (definice, věta etc.) and chapter (1, 2, 3 etc.) as tags.
   - ID format is <subject code>-<card number>, do not include card type as those may change
   - Extra is meant for explaining finer details.
   - sources are deliberately excluded, they are meant for a separate file
+
+## Card ordering
+
+- The row order in `cards.csv` defines the intended learning order, independently of card IDs.
+- Group cards by chapter and order them according to the logical progression of the source material.
+- Introduce definitions before theorems that depend on them.
+- Place theorem proofs immediately after their corresponding theorem statements.
+- Insert newly created cards at their appropriate position rather than appending them to the end of the file.
+- Preserve permanent card IDs when reordering cards.

@@ -1,56 +1,65 @@
-# Card review and instruction refinement
+# Review workflow
 
-## Feedback analysis
+## 1. Feedback analysis
 
-1. Read the relevant subject instructions, default formatting rules and reviewer feedback.
-2. Identify new feedback that has not already been addressed.
-3. Group feedback by underlying cause rather than literal wording.
-4. Identify other cards affected by the same problem.
-5. Determine whether each issue represents:
-   - An isolated card error.
-   - A violation of an existing instruction.
-   - A missing or ambiguous instruction.
-   - A subject-specific preference.
+- Read `card-viewer/feedback.json`, existing rule proposals and the applicable instruction files.
+- Identify individual issues within each feedback entry.
+- Group issues by their underlying cause, rather than their literal wording.
+- Identify other cards affected by the same problem, including cards without explicit feedback.
+- Distinguish between isolated errors, violations of existing instructions and missing or ambiguous instructions.
 
-## Instruction proposals
+## 2. Rule proposals
 
-When feedback reveals a missing or ambiguous instruction, propose a minimal change in `card-viewer/rule_proposals.md`.
+When an issue reveals a general preference or systematic problem that is not adequately addressed by existing instructions, create a proposal in `card-viewer/rule_proposals.md`.
 
-Each proposal must include:
+Each proposal must contain:
 
-- A unique proposal ID.
-- The underlying problem.
-- Supporting feedback and card IDs.
-- The intended scope.
+- A unique proposal ID and descriptive title.
+- A brief explanation of the underlying problem.
+- References to the originating card IDs and their relevant feedback.
+- The intended scope of the rule.
 - The target instruction file and section.
-- The exact text to add, replace or remove.
-- Any potential conflicts with existing instructions.
-- Approval status.
+- The exact instruction change proposed.
 
-Do not propose duplicate rules or create new rules when an existing rule is sufficient.
+Before creating a proposal:
 
-Prefer refining an existing rule over adding a redundant one.
+- Check whether an existing instruction already addresses the issue.
+- Check whether an existing proposal addresses the same problem.
+- Prefer refining an existing instruction over introducing redundant rules.
+- Merge related proposals where appropriate.
 
-## Approval
+Do not modify instruction files during feedback analysis.
 
-Never modify instruction files without explicit approval of the specific proposed change.
+## 3. Rule implementation
 
-Approval of card corrections does not constitute approval of instruction changes.
+Implement a rule proposal only after explicit user approval.
 
-When a proposal is approved, apply only the approved change. Do not reformat, reorganise or rewrite unrelated instructions.
+- Apply only the approved changes to the relevant instruction files.
+- Do not rewrite, reorganise or reformat unrelated instructions.
+- Remove the proposal from `rule_proposals.md` once the approved rule has been implemented.
+- Correct the affected cards in accordance with the approved rule.
+- Check other cards for the same systematic problem.
 
-Record accepted and rejected proposals to prevent repeatedly proposing the same changes.
+## 4. Feedback resolution
 
-## Card corrections
+`card-viewer/feedback.json` contains unresolved issues only.
 
-When correcting reviewed cards, check other cards for the same systematic problem.
+- Resolve isolated errors and violations of existing instructions without creating unnecessary rule proposals.
+- Remove an issue from feedback only after the corresponding card has been corrected or deleted and any required instruction change has been implemented.
+- If a feedback entry contains multiple issues, remove only the resolved issues.
+- Preserve all remaining unresolved issues.
+- Delete feedback entries that no longer contain any issues.
+- Delete empty subject objects from the feedback file.
+- When deleting a card, extract any relevant rule proposals before removing its associated feedback.
 
-Preserve card IDs and follow existing restrictions on deletion.
+Do not maintain separate archives of resolved feedback or implemented rule proposals. Historical versions are preserved in Git.
 
-Do not clear or discard historical feedback. Record which feedback has been processed.
+## 5. Validation
 
-## Future generation
+After processing feedback:
 
-Use the approved instruction files as the authoritative source of card design requirements.
-
-Do not treat pending or rejected proposals as established rules.
+- Verify that all remaining feedback references existing cards.
+- Verify that implemented proposals have been removed.
+- Verify that unresolved proposals and feedback have been preserved.
+- Validate any modified cards and their source references.
+- Summarise corrected cards, proposed rules, implemented rules and unresolved issues.

@@ -39,11 +39,15 @@ CSV validity is a technical requirement, not a measure of flashcard quality.
 ## Card management
 
 - Store cards in the subject's `cards.csv` file.
-- Preserve existing card IDs.
-- Never reuse an ID belonging to a deleted card.
+- Treat `card_sources.csv` as the permanent registry of all allocated card IDs.
+- Allocate new IDs sequentially from the highest ID in `card_sources.csv`, including entries marked `REMOVED`.
+- Preserve existing card IDs. Never reuse removed IDs or renumber existing cards.
 - Check existing cards for duplicates before adding new ones.
 - Do not delete cards without explicit permission.
+- When deleting a card, replace its source reference in `card_sources.csv` with `REMOVED`.
+- When deleting a card, remove its associated feedback after extracting any relevant rule proposals.
 - Keep questions unambiguous and answers self-contained.
+- Validate consistency between `cards.csv` and `card_sources.csv` after every modification.
 
 ## Formatting
 
@@ -60,19 +64,14 @@ CSV validity is a technical requirement, not a measure of flashcard quality.
 - Check CSV validity and ID uniqueness.
 - Review newly created and modified cards for accuracy.
 - Summarize all changes and unresolved issues.
+- Verify that IDs marked `REMOVED` do not appear in `cards.csv`.
+- Verify that every ID in `card_sources.csv` without a corresponding existing card is marked `REMOVED`.
 
 ## Learning from user feedback
 
-Read `card-viewer/feedback.json` for the relevant subject before generating or reviewing cards.
-
-Treat feedback not merely as a request to correct individual cards, but as evidence of the user's general preferences and expectations.
-
-- Identify the underlying reason for each correction.
-- Check other cards for the same systematic problem.
-- Apply established preferences to future card generation.
-- Distinguish subject-specific feedback from preferences applicable across all decks.
-- Propose changes to the persistent instructions when feedback reveals a recurring misunderstanding.
-- Do not modify instruction files without explicit permission.
-- Do not delete cards or clear feedback without permission.
-
-Before generating a large batch of cards, review existing approved examples and ensure that the proposed cards follow the same pedagogical principles.
+- Read `card-viewer/feedback.json` for the relevant subject before generating or reviewing cards.
+- Follow the procedures defined in `review_workflow.md` when processing feedback.
+- Treat feedback as evidence of potential systematic problems, not merely as requests to correct individual cards.
+- Approved instruction files are the authoritative source of established preferences.
+- Never modify instruction files without explicit user approval of the specific changes.
+- Before generating a large batch of cards, review existing approved examples and ensure that the proposed cards follow the same pedagogical principles.
