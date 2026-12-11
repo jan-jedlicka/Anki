@@ -10,7 +10,7 @@
 2. test questions
 3. course files
 
-
+Course website https://www2.karlin.mff.cuni.cz/~stovicek/index.php/cs/2627zs-nmag111
 
 
 ## Required card types

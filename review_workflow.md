@@ -45,6 +45,7 @@ Implement a rule proposal only after explicit user approval.
 `card-viewer/feedback.json` contains unresolved issues only.
 
 - Resolve isolated errors and violations of existing instructions without creating unnecessary rule proposals.
+- When feedback requests removal of a card, delete the card and mark its source registry entry `REMOVED`.
 - Remove an issue from feedback only after the corresponding card has been corrected or deleted and any required instruction change has been implemented.
 - If a feedback entry contains multiple issues, remove only the resolved issues.
 - Preserve all remaining unresolved issues.
