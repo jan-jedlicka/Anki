@@ -1,60 +1,28 @@
 {
   "NMAG111": {
-    "NMAG111-001": {
-      "note": "not a real definition",
-      "updated_at": "2026-12-10T14:36:57.546079+00:00"
-    },
-    "NMAG111-002": {
-      "note": "not a real definition",
-      "updated_at": "2026-12-10T14:39:24.073381+00:00"
-    },
     "NMAG111-012": {
-      "note": "The extras are meant for things to improve the understanding of the subject, \"Předpokládaná znalost; kapitola 1 se samostatně nezkouší.\" should not be in there\n\nalso i think that in the textbook complex numbers are written in a different font that indicates it as an interesting fact rather than anything from the subject",
-      "updated_at": "2026-12-11T10:24:53.324761+00:00"
+      "note": "just remove this one",
+      "updated_at": "2026-12-11T12:21:07.037219+00:00"
     },
     "NMAG111-017": {
-      "note": "The extras are meant for things to improve the understanding of the subject, not the role of the card in the deck\n\nalso i think that in the textbook complex numbers are written in a different font that indicates it as an interesting fact rather than anything from the subject",
-      "updated_at": "2026-12-11T10:25:03.549849+00:00"
+      "note": "just remove this one",
+      "updated_at": "2026-12-11T12:21:08.290193+00:00"
     },
     "NMAG111-020": {
-      "note": "the same extra & not neccessary issue",
-      "updated_at": "2026-12-11T10:25:31.883173+00:00"
+      "note": "just remove this one",
+      "updated_at": "2026-12-11T12:21:09.995997+00:00"
     },
     "NMAG111-021": {
-      "note": "the same extra & not neccessary issue",
-      "updated_at": "2026-12-11T10:25:38.977815+00:00"
+      "note": "just remove this one",
+      "updated_at": "2026-12-11T12:21:16.877502+00:00"
     },
     "NMAG111-026": {
-      "note": "the same extra & not neccessary issue",
-      "updated_at": "2026-12-11T10:25:41.610597+00:00"
+      "note": "just remove this one",
+      "updated_at": "2026-12-11T12:21:19.151331+00:00"
     },
-    "NMAG111-032": {
-      "note": "change it to \"Injektivní (prosté) zobrazení\" without the f...",
-      "updated_at": "2026-12-11T10:27:59.746557+00:00"
-    },
-    "NMAG111-033": {
-      "note": "the same issue as the injective mapping \"Surjektivní zobrazení (na)\" without the f",
-      "updated_at": "2026-12-11T10:28:39.580601+00:00"
-    },
-    "NMAG111-034": {
-      "note": "same as injective \"bijektivní (vzájemně jednoznačné) zobrazení\"",
-      "updated_at": "2026-12-11T10:29:56.481792+00:00"
-    },
-    "NMAG111-035": {
-      "note": "same as injective issue",
-      "updated_at": "2026-12-11T10:30:21.565889+00:00"
-    },
-    "NMAG111-036": {
-      "note": "Obraz zobrazení is fine, the rest gives too much of a hint",
-      "updated_at": "2026-12-11T10:30:48.103829+00:00"
-    },
-    "NMAG111-037": {
-      "note": "same issue as obraz",
-      "updated_at": "2026-12-11T10:30:56.756711+00:00"
-    },
-    "NMAG111-038": {
-      "note": "again without the definition(of the mappings)  in the front",
-      "updated_at": "2026-12-11T10:31:35.501186+00:00"
+    "NMAG111-027": {
+      "note": "just remove this one",
+      "updated_at": "2026-12-11T12:21:21.278534+00:00"
     }
   }
 }

@@ -30,8 +30,9 @@ Use only card type (definice, věta etc.) and chapter (1, 2, 3 etc.) as tags.
 - Use the format: ID, Front, Back, Add reverse, Extra, Tags
   - Add reverse is true for definitions, false for theorems and proofs
   - ID format is <subject code>-<card number>, do not include card type as those may change
-  - Extra is meant for explaining finer details.
+  - Extra explains the subject, not the card’s role or exam status. It is specified furher in card types.
   - sources are deliberately excluded, they are meant for a separate file
+  - Definition fronts should name the concept without revealing its setup, unless needed for clarity.
 
 ## Card ordering
 
