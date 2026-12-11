@@ -2,19 +2,6 @@
 
 Lokální výběr ověřený 8. 12. 2026, pro kurz 2026/27. Původní web: https://www.karlin.mff.cuni.cz/~stovicek/index.php/cs/2627zs-nmag111
 
-## Navržené pořadí zdrojů
-
-Pro přesný matematický obsah:
-
-1. Zadaná skripta Barta a Tůmy: [LA_skripta.pdf](LA_skripta.pdf), původní místní soubor ponechán beze změny. Verze nebyla nově porovnána s webem.
-2. Aktuální oficiální materiály kurzu: upřesnění, řešená cvičení, vysvětlení kvízů a dostupné záznamy.
-3. Oficiální starší zkoušky a midtermy, přednostně s oficiálním řešením; respektovat jejich původní rok a variantu předmětu.
-4. Další univerzitní materiály, ověřené vůči terminologii kurzu.
-5. Matfyz Wiki a studentské podklady jako vodítko k primárním zdrojům.
-
-Rozsah určují aktuální požadavky a plán kurzu; sylabus SIS dává širší přehled. Rozpory hlásit, nikoli tiše slučovat. Nově byly lokálně pořizovány pouze kategorie 2 a 3 a sylabus/stránky rozsahu.
-
-Toto je návrh nové priority: `../AGENTS.md` zatím obsahuje původní odlišné instrukce pro NMIN105. Jeho úpravu zablokovala automatická kontrola oprávnění; tento README je nepřepisuje.
 
 ## Místní obsah
 

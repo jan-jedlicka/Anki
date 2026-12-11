@@ -1,4 +1,4 @@
-# NMIN105 – Discrete Mathematics
+# subject code - subject name
 
 ## Required card types
 

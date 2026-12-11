@@ -1,4 +1,4 @@
-# NMIN105 – Discrete Mathematics
+# NMAG111 – Linear algebra 1
 
 
 ## Source priority
