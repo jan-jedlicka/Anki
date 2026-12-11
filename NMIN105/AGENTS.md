@@ -14,8 +14,12 @@ Some presentations may be missing, as they are added sequentially. So if you are
 
 ## Required card types
 
+Nezařazuj samostatné kartičky na tvrzení a jejich důkazy, pokud jsou natolik přímočaré, že je student může snadno odvodit na místě, a nejsou výslovně požadovány u zkoušky. Významné výsledky zachovej; je-li vhodnější, začleň výsledek do definice souvisejícího pojmu a jeho důkaz ponech samostatně.
+
 ## Requirements
 
 ## Tags
 
 ## Formatting
+
+Na odpovědi významných větných kartiček stručně vysvětli intuitivní význam tvrzení nebo jakou informaci poskytuje, pokud takové vysvětlení přidává porozumění; úplné formální znění zachovej.

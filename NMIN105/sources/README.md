@@ -1,6 +1,6 @@
 # Zdroje NMIN105
 
-Aktuální balíček obsahuje pouze čtyři ukázkové kartičky po resetu ID; níže uvedené počty a popisy předchozího balíčku jsou historické. Aktuální stav je v `../coverage.md`.
+Níže uvedené počty a popisy předchozího balíčku jsou historické. Aktuální stav balíčku po resetu ID je v `../coverage.md`.
 
 Staženo 27. 11. 2026 z [webu přednášek Jiřího Fialy](https://kam.mff.cuni.cz/~fiala/DM/).
 
@@ -21,6 +21,8 @@ Staženo 27. 11. 2026 z [webu přednášek Jiřího Fialy](https://kam.mff.cuni.
 | [500-relace.pdf](500-relace.pdf) | [Úplná verze](https://kam.mff.cuni.cz/~fiala/DM/t/500-relace.pdf) |
 | [520-ekvivalence.pdf](520-ekvivalence.pdf) | [Úplná verze](https://kam.mff.cuni.cz/~fiala/DM/t/520-ekvivalence) |
 | [530-usporadani.pdf](530-usporadani.pdf) | [Úplná verze](https://kam.mff.cuni.cz/~fiala/DM/t/530-usporadani.pdf) |
+| [650-rovinne.pdf](650-rovinne.pdf) | [Úplná verze](https://kam.mff.cuni.cz/~fiala/DM/t/650-rovinne.pdf), staženo 11. 12. 2026 |
+| [660-barveni.pdf](660-barveni.pdf) | [Úplná verze](https://kam.mff.cuni.cz/~fiala/DM/t/660-barveni.pdf), staženo 11. 12. 2026 |
 
 ## Otázky ke zkoušce
 
@@ -29,7 +31,7 @@ Staženo 27. 11. 2026 z [webu přednášek Jiřího Fialy](https://kam.mff.cuni.
 ## Úplnost a poznámky
 
 - Staženy všechny dostupné odkazy označené „úplná verze“ na stránce přednášek.
-- Rovinné grafy mají na stránce pouze odkaz „výběr“; úplná verze zatím není uvedena.
+- K Ramseyově teorii je na stránce zatím dostupný pouze [výběr](700-Ramsey-vyber.pdf) ([originál](https://kam.mff.cuni.cz/~fiala/DM/h/700-Ramsey.pdf)); chybějící kontext doplňují Marešovy [Ramseyovy věty](mares-ramsey.pdf).
 - Odkaz na úplnou verzi ekvivalencí nemá příponu; stažený PDF soubor je uložen jako `520-ekvivalence.pdf`.
 - `syllabus.md` je dříve uložený sylabus; při tomto stahování nebyl změněn.
 - Reference jednotlivých kartiček jsou v [card_sources.csv](../card_sources.csv) (sloupce `ID,Source`); čísla stran jsou fyzické strany PDF, počítané od 1. Pokrytí témat je v [coverage.md](../coverage.md).
@@ -55,3 +57,13 @@ Staženo 27. 11. 2026 z [webu přednášek Jiřího Fialy](https://kam.mff.cuni.
 - `440-orientovane.pdf`, str. 6: pro `k=1` by konstrukce kotouče přes prázdnou `(k−1)`-tici vyžadovala dvě různé smyčky téhož vrcholu, tedy multigraf. Kartička řeší `k=1` přímo cyklem `01`; pro `k≥2` použije prezentovanou konstrukci.
 - `530-usporadani.pdf`, str. 11: základní krok důkazu dlouhého a širokého píše rovnost `|X| = α`, ačkoli při pouhé horní mezi šířky stačí a obecně platí `|X| ≤ α`. Kartička používá nerovnost.
 - `530-usporadani.pdf`, str. 11: samotná existence rozkladu do `ω` antiřetězců nezaručuje nejdelší řetězec velikosti právě `ω` (dvouprvkový antiřetězec lze rozdělit do dvou singletonů). Analogická výhrada platí pro znění rozkladu do `α` řetězců. Kartičky používají přesná tvrzení o **nejmenším počtu** antiřetězců, respektive řetězců v rozkladu. U prvního je důkaz přes minimální vrstvy; druhé zůstává bez důkazu jako v přednášce.
+
+## Doplňkový zdroj Martina Mareše
+
+- [Kombinatorika do kapsy](mares-komb-tahak.pdf) – Martin Mareš, 18. 10. 2022, [originál](https://mj.ucw.cz/papers/komb-tahak.pdf); užitečný zejména pro kombinatorický význam pojmů a důkazové postupy. [Stránka jeho přednášky NMIN105 z roku 2025/2026](https://mj.ucw.cz/vyuka/2526/dm/) obsahuje též záznamy a další poznámky. Jde o doplňkový zdroj; oficiální otázky a podklady k aktuálnímu kurzu mají přednost.
+
+## Doplňky stažené 11. 12. 2026
+
+- [Ramseyovy věty](mares-ramsey.pdf) – Martin Mareš, [originál](https://mj.ucw.cz/papers/ramsey.pdf); text se věnuje zejména vícebarevné a silnějším verzím.
+- Marešovy ručně psané poznámky [Rovinné grafy](mares-rovinne.pdf) a [Barevnost a Platónská tělesa](mares-barveni.pdf), [stránka přednášky](https://mj.ucw.cz/vyuka/2526/dm/).
+- `700-Ramsey-vyber.pdf`, str. 1: grafová formulace nezavádí, zda hrany grafu odpovídají červené či modré barvě. Při červených hranách odpovídá červené klice klika grafu a modré klice nezávislá množina; pořadí parametrů v zapsané formulaci je pak opačné. Kartička používá jednoznačnou barevnou definici.
