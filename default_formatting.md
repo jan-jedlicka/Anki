@@ -29,15 +29,14 @@ Use only card type (definice, věta etc.) and chapter (1, 2, 3 etc.) as tags.
 
 ## Formatting
 - Use the format: ID, Front, Back, Add reverse, Extra, Tags
-  - Add reverse is true for definitions (where it uniquely and naturally identifies the concept and does not name it; Think about the pedagogical value of a reverse and only then enable it), false for theorems and proofs
+  - Add reverse is empty by default for every card (Anki only checks whether it is populated, not its bool value, so no value is the goal), enable it only when directly instructed to.
   - ID format is <subject code>-<card number>, do not include card type as those may change
   - Extra explains the subject, not the card’s role or exam status. It is specified furher in card types.
     - Extra: Where pedagogically useful, briefly explain why a significant assumption is necessary, preferably using a simple counterexample or describing how the conclusion can fail. Do not imply that every assumption is necessary if the theorem remains valid without it. Omit the explanation when it would be trivial or misleading.
-  - sources are deliberately excluded, they are meant for a separate file
-  - Definition fronts should name the concept without revealing its setup or introducing specific notation, unless needed for clarity.
   - Definition answers should start with an intuitive explanation, followed by the formal definition in a separate paragraph when it adds information or precision. If the two formulations would be equivalent, give the definition only once; avoid repeating the concept's name unnecessarily.
   - Proof fronts should say “Důkaz” followed by the name of the theorem and include its complete statement. Put the strategy and the formal proof directly on the back, without hiding the proof in expandable HTML.
   - When a card defines several concepts, put each concept and its definition on a separate line or in a separate list item.
+  - Sources are deliberately excluded, they are meant for a separate file
 
 ## Card ordering
 
