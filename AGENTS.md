@@ -20,6 +20,8 @@ If a pedagogically significant decision is ambiguous, discuss it with the user r
 
 CSV validity is a technical requirement, not a measure of flashcard quality.
 
+Make sure the card browser is running after each prompt. If not, start it.
+
 ## Scope
 
 - Work only within the subject specified by the user.
@@ -52,7 +54,7 @@ CSV validity is a technical requirement, not a measure of flashcard quality.
 - Group closely related definitions when comparing them is useful; put each concept and its definition on a separate line. 
 - Validate consistency between `cards.csv` and `card_sources.csv` after every modification.
 
-## Formatting
+## Formatting (technical side)
 
 - Use UTF-8 encoding.
 - Follow the workspace-wide CSV schema.
@@ -71,6 +73,8 @@ CSV validity is a technical requirement, not a measure of flashcard quality.
 - Summarize all changes and unresolved issues.
 - Verify that IDs marked `REMOVED` do not appear in `cards.csv`.
 - Verify that every ID in `card_sources.csv` without a corresponding existing card is marked `REMOVED`.
+- When reviewing mathematical accuracy, evaluate each card within the definitions, assumptions, notation and conventions established by its designated source. Do not silently substitute a more general formulation or a convention from another textbook. Distinguish errors introduced during card generation from ambiguities or mathematical errors already present in the source.
+
 
 ## Learning from user feedback
 

@@ -14,6 +14,7 @@ Course website https://www2.karlin.mff.cuni.cz/~stovicek/index.php/cs/2627zs-nma
 
 
 ## Required card types
+- Lemma, Tvrzení and Věta are all theorems and should be included (unless trivial and can be though up on the spot), they should also have a proof to them (unless trivial)
 
 ## Requirements
 

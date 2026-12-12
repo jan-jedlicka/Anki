@@ -1,10 +1,4 @@
 {
-  "NMAG111": {
-    "NMAG111-054": {
-      "note": "just lineární obal",
-      "updated_at": "2026-12-11T13:44:36.301895+00:00"
-    }
-  },
   "NMMA101": {
     "NMMA101-049": {
       "note": "Při použití na libovolné definiční obory může být podmínka splněna prázdně, není-li hromadným bodem . Přednáška formuluje navazující věty pro funkce definované na prstencovém okolí.\n\ndoes not belong in extra, this is esential to the definition",
