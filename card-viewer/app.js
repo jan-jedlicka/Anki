@@ -20,21 +20,26 @@ async function start() {
   let index = 0;
   let busy = false;
   let appliedSearch = '';
-  app.innerHTML = `<a class="back-link" href="/">All decks</a><section class="heading"><div><p class="eyebrow">DECK</p><h1>${escapeText(data.deck)}</h1></div><label>Find a card <input id="search" type="search" placeholder="Search text, ID or tags"></label></section><p id="count" class="count"></p><p class="shortcuts">Tab: review note, then Next · ← / → previous or next · / search · R review note · Ctrl/⌘ + Enter save</p><div id="card"></div><nav class="navigation" aria-label="Card navigation"><button id="previous">Previous</button><span id="position"></span><button id="next" tabindex="2">Next</button></nav>`;
+  let onlyModified = false;
+  let modified = new Set(data.modified || []);
+  app.innerHTML = `<a class="back-link" href="/">All decks</a><section class="heading"><div><p class="eyebrow">DECK</p><h1>${escapeText(data.deck)}</h1></div><div class="search-controls"><label>Find a card <input id="search" type="search" placeholder="Search text, ID or tags"></label><div class="filters"><label class="modified-filter"><input id="modified-only" type="checkbox"> Only modified cards</label><button id="clear-modified" type="button">Clear marks</button></div><p id="tracking-status" role="status" class="tracking-hint"></p></div></section><p id="count" class="count"></p><p class="shortcuts">Tab: review note, then Next · ← / → previous or next · / search · R review note · Ctrl/⌘ + Enter save</p><div id="card"></div><nav class="navigation" aria-label="Card navigation"><button id="previous">Previous</button><span id="position"></span><button id="next" tabindex="2">Next</button></nav>`;
   const card = document.querySelector('#card');
   const search = document.querySelector('#search');
+  const modifiedOnly = document.querySelector('#modified-only');
+  const clearModified = document.querySelector('#clear-modified');
+  const trackingStatus = document.querySelector('#tracking-status');
   const previous = document.querySelector('#previous');
   const next = document.querySelector('#next');
 
   function render() {
     const item = cards[index];
-    document.querySelector('#count').textContent = `${cards.length} ${cards.length === 1 ? 'card' : 'cards'}${appliedSearch ? ' found' : ''}`;
+    document.querySelector('#count').textContent = `${cards.length} ${cards.length === 1 ? 'card' : 'cards'}${appliedSearch || onlyModified ? ' found' : ''}`;
     document.querySelector('#position').textContent = item ? `${index + 1} / ${cards.length}` : '0 / 0';
     previous.disabled = index === 0 || !item;
     next.disabled = !item || index >= cards.length - 1;
-    if (!item) { card.innerHTML = '<div class="empty">No cards match your search.</div>'; return; }
+    if (!item) { card.innerHTML = '<div class="empty">No cards match the current filters.</div>'; return; }
     // Card text is trusted local HTML from the workspace CSV; metadata is escaped.
-    card.innerHTML = `<article class="card"><div class="card-meta"><span>${escapeText(item.ID)}</span><span>${escapeText(item.Tags)} <span class="mark-state">${feedback[item.ID] ? ' · Marked for review' : ''}</span></span></div><div class="field"><h2>Front</h2><div class="content">${item.Front || ''}</div></div><div class="field answer"><h2>Back</h2><div class="content">${item.Back || ''}</div></div>${item.Extra ? `<div class="field extra"><h2>Extra</h2><div class="content">${item.Extra}</div></div>` : ''}<p class="reverse">Add reverse: ${escapeText(item['Add reverse'] || '—')}</p><div class="feedback"><form><label for="review-note">What should be changed?</label><textarea id="review-note" tabindex="1" maxlength="10000" placeholder="Describe the error or how you would like this card changed.">${escapeText(feedback[item.ID]?.note || '')}</textarea><div class="feedback-actions"><span class="feedback-status" role="status"></span></div></form></div></article>`;
+    card.innerHTML = `<article class="card"><div class="card-meta"><span>${escapeText(item.ID)}${modified.has(item.ID) ? ' · Modified' : ''}</span><span>${escapeText(item.Tags)} <span class="mark-state">${feedback[item.ID] ? ' · Marked for review' : ''}</span></span></div><div class="field"><h2>Front</h2><div class="content">${item.Front || ''}</div></div><div class="field answer"><h2>Back</h2><div class="content">${item.Back || ''}</div></div>${item.Extra ? `<div class="field extra"><h2>Extra</h2><div class="content">${item.Extra}</div></div>` : ''}<p class="reverse">Add reverse: ${escapeText(item['Add reverse'] || '—')}</p><div class="feedback"><form><label for="review-note">What should be changed?</label><textarea id="review-note" tabindex="1" maxlength="10000" placeholder="Describe the error or how you would like this card changed.">${escapeText(feedback[item.ID]?.note || '')}</textarea><div class="feedback-actions"><span class="feedback-status" role="status"></span></div></form></div></article>`;
     card.querySelector('form').addEventListener('submit', event => { event.preventDefault(); saveCurrent(); });
     if (window.MathJax?.typesetPromise) MathJax.typesetPromise([card]).catch(console.error);
   }
@@ -83,21 +88,44 @@ async function start() {
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
 
-  let searching = false;
-  search.addEventListener('input', async () => {
-    if (searching) return;
-    searching = true;
-    if (busy || !(await saveCurrent())) {
-      search.value = appliedSearch;
-      searching = false;
-      return;
-    }
-    appliedSearch = search.value;
+  function applyFilters() {
     const query = appliedSearch.toLocaleLowerCase();
-    cards = data.cards.filter(item => Object.values(item).some(value => String(value || '').toLocaleLowerCase().includes(query)));
+    cards = data.cards.filter(item => (!onlyModified || modified.has(item.ID)) &&
+      Object.values(item).some(value => String(value || '').toLocaleLowerCase().includes(query)));
     index = 0;
     render();
-    searching = false;
+  }
+  let filtering = false;
+  async function changeFilters() {
+    if (filtering) return;
+    filtering = true;
+    if (busy || !(await saveCurrent())) {
+      search.value = appliedSearch;
+      modifiedOnly.checked = onlyModified;
+    } else {
+      appliedSearch = search.value;
+      onlyModified = modifiedOnly.checked;
+      applyFilters();
+    }
+    filtering = false;
+  }
+  search.addEventListener('input', changeFilters);
+  modifiedOnly.addEventListener('change', changeFilters);
+  clearModified.addEventListener('click', async () => {
+    if (busy || !(await saveCurrent())) return;
+    clearModified.disabled = true;
+    trackingStatus.textContent = 'Clearing modified marks…';
+    try {
+      const response = await fetch('/api/changes/reset/' + encodeURIComponent(deck), {method: 'POST'});
+      if (!response.ok) throw new Error(await response.text());
+      modified.clear();
+      trackingStatus.textContent = 'Modified marks cleared.';
+      applyFilters();
+    } catch (error) {
+      trackingStatus.textContent = `Could not clear marks: ${error.message}`;
+    } finally {
+      clearModified.disabled = false;
+    }
   });
   document.addEventListener('keydown', event => {
     const target = event.target;
