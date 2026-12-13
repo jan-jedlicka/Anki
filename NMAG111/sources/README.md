@@ -25,3 +25,7 @@ Dne 10. 12. 2026 byly karty omezeny na text výslovně označený ve skriptech j
 Dne 12. 12. 2026 byly znovu ověřeny [oficiální požadavky ke zkoušce](https://www.karlin.mff.cuni.cz/~stovicek/index.php/cs/2627zs-nmag111-pozadavky), naposledy aktualizované 7. 11. 2026. Výsledek semestrální revize je v `../coverage.md`; historický výběr pouze definic a vět již neplatí.
 
 Schémata v `images/` jsou vlastní ilustrace úplného vzoru a skládání zobrazení podle definic 1.24 a 1.27 ve skriptech.
+
+Schémata `images/uplny-vzor.svg` (NMAG111-006) a `images/slozeni-zobrazeni.svg` (NMAG111-007) mají grafickou podobu schválenou uživatelem 13. 12. 2026 podle jeho obrazové reference: tmavé pozadí, barevné množiny a šipky, bez spodního vysvětlujícího popisku. Matematický obsah původních schémat zůstává zachován.
+
+`images/inverzni-zobrazeni.svg` (NMAG111-009) je vlastní ilustrace definice 1.34, s. 35: zobrazuje bijekci mezi tříprvkovými množinami a opačně orientované šipky její inverze. Používá stejnou schválenou grafickou podobu.

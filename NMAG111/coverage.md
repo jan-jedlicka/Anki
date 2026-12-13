@@ -24,4 +24,6 @@ Ve skriptech v úvodu důkazu tvrzení 4.100 stojí po zdůvodnění regularity 
 
 ## Identifikátory
 
+Dílčí revize zpětné vazby 13. 12. 2026: doplněno schéma inverzního zobrazení (009), pojmenovány a symbolicky kvantifikovány jednotlivé axiomy tělesa (026), doplněno omezení rozměrů při levé invertovatelnosti (047), oddělen bod o řešitelnosti pro každou pravou stranu od surjektivity (139) a odpovídajícím způsobem upraven úplný důkaz (140). Počet karet ani jejich ID se nemění.
+
 Řádky jsou seskupeny podle kapitol a důkazy následují po formulacích. ID jsou trvalá; poslední přidělené je `NMAG111-157`. Další nové ID určovat podle nejvyššího čísla v `card_sources.csv`, včetně případných položek `REMOVED`. Historické jednorázové přečíslování před tímto rozšířením již nelze z tohoto souboru zpětně napravit.

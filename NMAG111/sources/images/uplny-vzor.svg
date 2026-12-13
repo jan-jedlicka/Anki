@@ -1,1 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="510" height="220" viewBox="0 0 510 220"><rect width="510" height="220" fill="white"/><g fill="none" stroke="#333" stroke-width="2"><ellipse cx="100" cy="110" rx="70" ry="85"/><ellipse cx="405" cy="110" rx="70" ry="85"/><ellipse cx="405" cy="105" rx="38" ry="54" stroke="#1769aa"/><path d="M120 70 L380 75 M120 110 L380 75 M120 150 L380 150" marker-end="url(#a)"/></g><defs><marker id="a" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><path d="M0 0 L10 3.5 L0 7z" fill="#333"/></marker></defs><g font-family="Arial" font-size="20" fill="#111"><text x="45" y="30">X</text><text x="453" y="30">Y</text><text x="89" y="75">a</text><text x="89" y="115">b</text><text x="89" y="155">c</text><text x="399" y="80">1</text><text x="399" y="155">2</text><text x="436" y="98" fill="#1769aa">B</text><text x="155" y="207">B = {1},  f⁻¹(B) = {a, b}</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="350" viewBox="0 0 520 350" role="img" aria-labelledby="title desc">
+  <title id="title">Úplný vzor množiny</title>
+  <desc id="desc">Zobrazení f z X do Y přiřazuje prvkům a a b prvek 1 a prvku c prvek 2. Zvýrazněna je množina B obsahující prvek 1 a její úplný vzor obsahující právě prvky a a b.</desc>
+  <!-- Vlastní ilustrace podle definice 1.24, LA_skripta.pdf, s. 33. Ilustrace pro NMAG111-006. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#8497af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="518" height="348" rx="14" fill="#030505" stroke="#303333"/>
+  <ellipse cx="112" cy="173" rx="65" ry="116" fill="#72ae9e" fill-opacity=".16" stroke="#6eac9d" stroke-width="1.4"/>
+  <ellipse cx="407" cy="173" rx="65" ry="116" fill="#91a9dc" fill-opacity=".18" stroke="#91a9dc" stroke-width="1.4"/>
+  <ellipse cx="112" cy="143" rx="37" ry="58" fill="#8ac0ae" fill-opacity=".45" stroke="#6eac9d" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <ellipse cx="407" cy="121" rx="31" ry="30" fill="#8ac0ae" fill-opacity=".45" stroke="#6eac9d" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <g fill="none" stroke="#8497af" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M121 116 L392 121"/>
+    <path d="M121 170 L392 124"/>
+    <path d="M121 230 L392 230"/>
+  </g>
+  <g fill="#6eac9d">
+    <circle cx="112" cy="116" r="7"/>
+    <circle cx="112" cy="170" r="7"/>
+    <circle cx="112" cy="230" r="7"/>
+  </g>
+  <g fill="#91a9dc">
+    <circle cx="407" cy="121" r="7"/>
+    <circle cx="407" cy="230" r="7"/>
+  </g>
+  <g fill="#ebeeee" font-family="Georgia, 'Times New Roman', serif" font-style="italic" text-anchor="middle">
+    <text x="112" y="39" font-size="28">X</text>
+    <text x="407" y="39" font-size="28">Y</text>
+    <text x="258" y="68" font-size="27">f</text>
+    <text x="100" y="79" font-size="21">f<tspan baseline-shift="super" font-size="14">−1</tspan><tspan baseline-shift="baseline">(B)</tspan></text>
+    <text x="445" y="91" font-size="23">B</text>
+    <text x="90" y="121" font-size="19">a</text>
+    <text x="90" y="176" font-size="19">b</text>
+    <text x="90" y="236" font-size="19">c</text>
+  </g>
+  <g fill="#ebeeee" font-family="Georgia, 'Times New Roman', serif" font-size="19">
+    <text x="421" y="127">1</text>
+    <text x="421" y="236">2</text>
+  </g>
+</svg>

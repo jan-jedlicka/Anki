@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import mimetypes
 import os
 import tempfile
 import threading
@@ -16,7 +17,27 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = Path(__file__).resolve().parent
 FEEDBACK = ASSETS / "feedback.json"
 CHANGES = ASSETS / "card_changes.json"
+VETTED = ASSETS / "vetted.json"
 LOCK = threading.Lock()
+
+
+def read_vetted():
+    if not VETTED.exists():
+        return {}
+    with VETTED.open(encoding='utf-8') as f:
+        return json.load(f)
+
+
+def write_vetted(data):
+    fd, name = tempfile.mkstemp(dir=VETTED.parent, prefix='.vetted-', suffix='.tmp')
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write('\n')
+        os.replace(name, VETTED)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
 
 
 def read_feedback():
@@ -134,7 +155,10 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 cards = read_cards(name)
                 modified = update_changes(name, cards)
-                data = json.dumps({'deck': name, 'cards': cards, 'modified': modified}, ensure_ascii=False).encode('utf-8')
+                with LOCK:
+                    vetted = read_vetted().get(name, {})
+                template = (ASSETS / 'anki-answer.html').read_text(encoding='utf-8').strip()
+                data = json.dumps({'deck': name, 'cards': cards, 'modified': modified, 'vetted': vetted, 'answerTemplate': template}, ensure_ascii=False).encode('utf-8')
                 return self.respond(200, data, 'application/json; charset=utf-8')
             except (OSError, ValueError, csv.Error, UnicodeError) as exc:
                 return self.respond(500, str(exc).encode(), 'text/plain; charset=utf-8')
@@ -142,12 +166,53 @@ class Handler(BaseHTTPRequestHandler):
             return self.respond(200, (ASSETS / 'app.js').read_bytes(), 'text/javascript; charset=utf-8')
         if path == '/style.css':
             return self.respond(200, (ASSETS / 'style.css').read_bytes(), 'text/css; charset=utf-8')
+        if path == '/anki-card.css':
+            return self.respond(200, (ASSETS / 'anki-card.css').read_bytes(), 'text/css; charset=utf-8')
+        if path.startswith('/media/'):
+            parts = path.split('/')
+            if len(parts) == 4 and parts[2] in decks() and parts[3] not in ('', '.', '..'):
+                folder = (ROOT / parts[2] / 'sources' / 'images').resolve()
+                image = (folder / parts[3]).resolve()
+                if image.parent == folder and image.is_file():
+                    return self.respond(200, image.read_bytes(), mimetypes.guess_type(image.name)[0] or 'application/octet-stream')
+            return self.respond(404, b'Image not found', 'text/plain; charset=utf-8')
         if path == '/' or path.strip('/') in decks():
             return self.respond(200, (ASSETS / 'index.html').read_bytes(), 'text/html; charset=utf-8')
         return self.respond(404, b'Not found', 'text/plain; charset=utf-8')
 
     def do_POST(self):
         path = unquote(urlsplit(self.path).path)
+        if path.startswith('/api/vetted/'):
+            name = path.removeprefix('/api/vetted/')
+            if name not in decks():
+                return self.respond(404, b'Deck not found', 'text/plain; charset=utf-8')
+            if self.headers.get('Origin', '') != f'http://{self.headers.get("Host", "")}':
+                return self.respond(403, b'Invalid origin', 'text/plain; charset=utf-8')
+            try:
+                length = int(self.headers.get('Content-Length', '0'))
+                if length <= 0 or length > 65536:
+                    raise ValueError('Invalid request size')
+                payload = json.loads(self.rfile.read(length))
+                card_id, vetted = payload['card_id'], payload['vetted']
+                if not isinstance(card_id, str) or not isinstance(vetted, bool):
+                    raise ValueError('Invalid card ID or vetted status')
+                with LOCK:
+                    if card_id not in {row['ID'] for row in read_cards(name)}:
+                        raise ValueError('Card not found')
+                    state = read_vetted()
+                    entries = state.setdefault(name, {})
+                    if vetted:
+                        entries[card_id] = {'updated_at': datetime.now(timezone.utc).isoformat()}
+                    else:
+                        entries.pop(card_id, None)
+                    if not entries:
+                        state.pop(name, None)
+                    write_vetted(state)
+                return self.respond(200, b'{"ok": true}', 'application/json; charset=utf-8')
+            except (KeyError, ValueError, TypeError, csv.Error, UnicodeError) as exc:
+                return self.respond(400, str(exc).encode(), 'text/plain; charset=utf-8')
+            except OSError as exc:
+                return self.respond(500, str(exc).encode(), 'text/plain; charset=utf-8')
         if path.startswith('/api/cards/'):
             name = path.removeprefix('/api/cards/')
             if name not in decks():

@@ -1,0 +1,17 @@
+.card { font-family: Arial, sans-serif; font-size: 20px; line-height: 1.5; text-align: center; color: black; background-color: white; }
+.card ul, .card ol {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  padding-inline-start: 2em;
+  padding-inline-end: 0;
+  text-align: left;
+  list-style-position: outside;
+}
+.card li { text-align: left; }
+.card li > ul, .card li > ol { width: auto; margin-left: 0; margin-right: 0; }
+.extra { margin-top: 16px; font-size: 80%; color: #777; font-style: italic; }
+.nightMode .extra { color: #b5b5b5; }

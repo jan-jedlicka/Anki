@@ -21,13 +21,7 @@ input { font: inherit; font-size: 1rem; width: min(320px, 100%); padding: 10px 1
 .count { color: #66758a; font-size: .9rem; margin: 24px 0 12px; }
 .card, .empty { background: white; border: 1px solid #dce3ed; border-radius: 12px; box-shadow: 0 5px 20px #263e6010; }
 .card-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; padding: 18px 24px; color: #69798f; font-size: .875rem; border-bottom: 1px solid #e8edf3; }
-.field { padding: 24px; }
-h2 { text-transform: uppercase; letter-spacing: .1em; color: #6a7c94; font-size: .75rem; margin: 0 0 14px; }
-.content { line-height: 1.65; overflow-wrap: anywhere; }
-.content img { max-width: 100%; }
-summary { cursor: pointer; color: #315eb8; font-weight: 650; padding: 18px 24px; border-top: 1px solid #e8edf3; }
-.answer { border-top: 1px solid #e8edf3; }
-.extra { padding-top: 0; }
+.anki-preview { display: block; width: 100%; border: 0; margin: 16px 0; }
 .reverse { color: #68778c; font-size: .875rem; margin: 0; padding: 0 24px 24px; }
 .empty { padding: 32px 24px; }
 .navigation { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; color: #68778c; }
@@ -45,6 +39,7 @@ button:disabled { opacity: .4; cursor: default; }
 .shortcuts { color: #56657a; font-size: .875rem; line-height: 1.5; }
 :focus-visible { outline: 3px solid #5383da; outline-offset: 2px; }
 
+.keyboard-tutorial { margin-top: 28px; padding-top: 20px; border-top: 1px solid #dfe5ee; }
 .search-controls { width: min(320px, 100%); }
 .search-controls > label input { width: 100%; }
 .filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 8px; }
@@ -54,7 +49,9 @@ button:disabled { opacity: .4; cursor: default; }
 .tracking-hint { color: #68778c; font-size: .825rem; margin: 8px 0 0; }
 .tracking-hint:empty { display: none; }
 
-.card-meta .edit-button { padding: 5px 12px; margin-left: auto; }
+.card-meta .edit-button { padding: 5px 12px; }
+.card-meta { align-items: center; }
+#position { margin-left: auto; white-space: nowrap; }
 .edit-card form { padding: 24px; display: grid; gap: 18px; }
 .edit-card textarea { width: 100%; resize: vertical; font: 0.9rem/1.5 ui-monospace, monospace; padding: 10px 12px; border: 1px solid #cad4e2; border-radius: 7px; }
 .editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

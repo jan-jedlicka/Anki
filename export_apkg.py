@@ -58,6 +58,7 @@ def export(deck_dir, output):
     reverse_field = identity.get('reverse_field', 'Add reverse')
     model_fields = ['ID', 'Front', 'Back', reverse_field, 'Extra']
     template_names = identity.get('template_names', ['Forward', 'Reverse'])
+    answer_template = (ROOT / 'card-viewer' / 'anki-answer.html').read_text(encoding='utf-8').strip()
     guids = identity.get('note_guids', {})
     if len(set(guids.values())) != len(guids):
         raise ValueError('Duplicate Anki note identity in anki_identity.json')
@@ -66,16 +67,11 @@ def export(deck_dir, output):
         fields=[{'name': name} for name in model_fields],
         templates=[
             {'name': template_names[0], 'qfmt': '{{Front}}',
-             'afmt': '{{FrontSide}}<hr id="answer">{{Back}}{{#Extra}}<div class="extra">{{Extra}}</div>{{/Extra}}'},
+             'afmt': answer_template},
             {'name': template_names[1], 'qfmt': '{{#' + reverse_field + '}}{{Back}}{{/' + reverse_field + '}}',
-             'afmt': '{{FrontSide}}<hr id="answer">{{Front}}{{#Extra}}<div class="extra">{{Extra}}</div>{{/Extra}}'},
+             'afmt': answer_template.replace('{{Back}}', '{{Front}}')},
         ],
-        css='''
-.card { font-family: Arial, sans-serif; font-size: 20px; line-height: 1.5; text-align: center; color: black; background-color: white; }
-.card ul, .card ol { display: table; margin-left: auto; margin-right: auto; text-align: left; }
-.extra { margin-top: 16px; font-size: 80%; color: #777; font-style: italic; }
-.nightMode .extra { color: #b5b5b5; }
-''',
+        css=(ROOT / 'card-viewer' / 'anki-card.css').read_text(encoding='utf-8'),
     )
     deck_id = int.from_bytes(hashlib.sha256(deck_dir.name.encode('utf-8')).digest()[:8], 'big') & 0x7fffffff
     deck = genanki.Deck(deck_id, deck_dir.name)

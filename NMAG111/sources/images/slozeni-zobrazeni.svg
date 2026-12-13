@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="510" height="145" viewBox="0 0 510 145"><rect width="510" height="145" fill="white"/><defs><marker id="a" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><path d="M0 0 L10 3.5 L0 7z" fill="#333"/></marker></defs><g stroke="#333" fill="none" stroke-width="2" marker-end="url(#a)"><path d="M75 60 H190"/><path d="M285 60 H400"/><path d="M75 112 H400"/></g><g font-family="Arial" font-size="22" fill="#111" text-anchor="middle"><text x="50" y="68">x</text><text x="238" y="68">f(x)</text><text x="458" y="68">g(f(x))</text><text x="133" y="48">f</text><text x="343" y="48">g</text><text x="238" y="104">g ∘ f</text><text x="50" y="25">X</text><text x="238" y="25">Y</text><text x="458" y="25">Z</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="300" viewBox="0 0 650 300" role="img" aria-labelledby="title desc">
+  <title id="title">Složení zobrazení</title>
+  <desc id="desc">Zobrazení f přiřadí prvku x z X prvek f(x) z Y. Zobrazení g mu přiřadí prvek g(f(x)) ze Z. Přímá zakřivená šipka ukazuje stejný výsledek složeného zobrazení g po f.</desc>
+  <!-- Vlastní ilustrace podle definice 1.27, LA_skripta.pdf. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#8497af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="648" height="298" rx="14" fill="#030505" stroke="#303333"/>
+  <ellipse cx="90" cy="142" rx="57" ry="86" fill="#72ae9e" fill-opacity=".16" stroke="#6eac9d" stroke-width="1.4"/>
+  <ellipse cx="325" cy="142" rx="57" ry="86" fill="#91a9dc" fill-opacity=".18" stroke="#91a9dc" stroke-width="1.4"/>
+  <ellipse cx="560" cy="142" rx="57" ry="86" fill="#b2a1cf" fill-opacity=".18" stroke="#b2a1cf" stroke-width="1.4"/>
+  <g fill="none" stroke="#8497af" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M100 121 H310"/>
+    <path d="M335 121 H545"/>
+    <path d="M95 130 C160 285 490 285 555 132"/>
+  </g>
+  <circle cx="90" cy="121" r="7" fill="#6eac9d"/>
+  <circle cx="325" cy="121" r="7" fill="#91a9dc"/>
+  <circle cx="560" cy="121" r="7" fill="#b2a1cf"/>
+  <g fill="#ebeeee" font-family="Georgia, 'Times New Roman', serif" font-style="italic" text-anchor="middle">
+    <text x="90" y="38" font-size="28">X</text>
+    <text x="325" y="38" font-size="28">Y</text>
+    <text x="560" y="38" font-size="28">Z</text>
+    <text x="208" y="102" font-size="27">f</text>
+    <text x="443" y="102" font-size="27">g</text>
+    <text x="90" y="100" font-size="23">x</text>
+    <text x="325" y="100" font-size="23">f(x)</text>
+    <text x="560" y="100" font-size="23">g(f(x))</text>
+    <text x="325" y="273" font-size="25">g ∘ f</text>
+  </g>
+</svg>
