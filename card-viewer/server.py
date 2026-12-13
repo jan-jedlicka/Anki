@@ -148,6 +148,55 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = unquote(urlsplit(self.path).path)
+        if path.startswith('/api/cards/'):
+            name = path.removeprefix('/api/cards/')
+            if name not in decks():
+                return self.respond(404, b'Deck not found', 'text/plain; charset=utf-8')
+            if self.headers.get('Origin', '') != f'http://{self.headers.get("Host", "")}':
+                return self.respond(403, b'Invalid origin', 'text/plain; charset=utf-8')
+            try:
+                length = int(self.headers.get('Content-Length', '0'))
+                if length <= 0 or length > 1048576:
+                    raise ValueError('Invalid request size')
+                payload = json.loads(self.rfile.read(length))
+                old, edited = payload['original'], payload['card']
+                fields = ('ID', 'Front', 'Back', 'Add reverse', 'Extra', 'Tags')
+                if not isinstance(old, dict) or not isinstance(edited, dict) or set(old) != set(fields) or set(edited) != set(fields):
+                    raise ValueError('Invalid card fields')
+                if any(not isinstance(edited[k], str) for k in fields) or edited['ID'] != old['ID']:
+                    raise ValueError('Invalid card or changed ID')
+                if not edited['Front'].strip() or not edited['Back'].strip():
+                    raise ValueError('Front and Back must not be empty')
+                with LOCK:
+                    cards = read_cards(name)
+                    index = next((i for i, row in enumerate(cards) if row['ID'] == old['ID']), None)
+                    if index is None or cards[index] != old:
+                        return self.respond(409, b'Card changed since editing started. Copy your edits and reload before saving.', 'text/plain; charset=utf-8')
+                    registry = ROOT / name / 'card_sources.csv'
+                    with registry.open(encoding='utf-8-sig', newline='') as f:
+                        sources = list(csv.reader(f, strict=True))
+                    refs = {row[0]: row[1] for row in sources[1:] if len(row) == 2}
+                    ids = {row['ID'] for row in cards}
+                    if len(refs) != len(sources) - 1 or any(i not in refs or refs[i] == 'REMOVED' for i in ids) or any(v != 'REMOVED' and i not in ids for i, v in refs.items()):
+                        raise ValueError('Card and source registries are inconsistent')
+                    cards[index] = edited
+                    target = ROOT / name / 'cards.csv'
+                    fd, tmp = tempfile.mkstemp(dir=target.parent, prefix='.cards-', suffix='.tmp')
+                    try:
+                        with os.fdopen(fd, 'w', encoding='utf-8', newline='') as f:
+                            writer = csv.DictWriter(f, fieldnames=fields)
+                            writer.writeheader()
+                            writer.writerows(cards)
+                        os.replace(tmp, target)
+                    finally:
+                        if os.path.exists(tmp):
+                            os.unlink(tmp)
+                update_changes(name, cards)
+                return self.respond(200, b'{"ok": true}', 'application/json; charset=utf-8')
+            except (KeyError, ValueError, TypeError, json.JSONDecodeError, csv.Error, UnicodeError) as exc:
+                return self.respond(400, str(exc).encode(), 'text/plain; charset=utf-8')
+            except OSError as exc:
+                return self.respond(500, str(exc).encode(), 'text/plain; charset=utf-8')
         if path.startswith('/api/changes/reset/'):
             name = path.removeprefix('/api/changes/reset/')
             if name not in decks():

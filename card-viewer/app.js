@@ -19,6 +19,7 @@ async function start() {
   let cards = data.cards;
   let index = 0;
   let busy = false;
+  let editing = false;
   let appliedSearch = '';
   let onlyModified = false;
   let modified = new Set(data.modified || []);
@@ -39,9 +40,44 @@ async function start() {
     next.disabled = !item || index >= cards.length - 1;
     if (!item) { card.innerHTML = '<div class="empty">No cards match the current filters.</div>'; return; }
     // Card text is trusted local HTML from the workspace CSV; metadata is escaped.
-    card.innerHTML = `<article class="card"><div class="card-meta"><span>${escapeText(item.ID)}${modified.has(item.ID) ? ' · Modified' : ''}</span><span>${escapeText(item.Tags)} <span class="mark-state">${feedback[item.ID] ? ' · Marked for review' : ''}</span></span></div><div class="field"><h2>Front</h2><div class="content">${item.Front || ''}</div></div><div class="field answer"><h2>Back</h2><div class="content">${item.Back || ''}</div></div>${item.Extra ? `<div class="field extra"><h2>Extra</h2><div class="content">${item.Extra}</div></div>` : ''}<p class="reverse">Add reverse: ${escapeText(item['Add reverse'] || '—')}</p><div class="feedback"><form><label for="review-note">What should be changed?</label><textarea id="review-note" tabindex="1" maxlength="10000" placeholder="Describe the error or how you would like this card changed.">${escapeText(feedback[item.ID]?.note || '')}</textarea><div class="feedback-actions"><span class="feedback-status" role="status"></span></div></form></div></article>`;
+    card.innerHTML = `<article class="card"><div class="card-meta"><span>${escapeText(item.ID)}${modified.has(item.ID) ? ' · Modified' : ''}</span><span>${escapeText(item.Tags)} <span class="mark-state">${feedback[item.ID] ? ' · Marked for review' : ''}</span></span><button type="button" class="edit-button">Edit card</button></div><div class="field"><h2>Front</h2><div class="content">${item.Front || ''}</div></div><div class="field answer"><h2>Back</h2><div class="content">${item.Back || ''}</div></div>${item.Extra ? `<div class="field extra"><h2>Extra</h2><div class="content">${item.Extra}</div></div>` : ''}<p class="reverse">Add reverse: ${escapeText(item['Add reverse'] || '—')}</p><div class="feedback"><form><label for="review-note">What should be changed?</label><textarea id="review-note" tabindex="1" maxlength="10000" placeholder="Describe the error or how you would like this card changed.">${escapeText(feedback[item.ID]?.note || '')}</textarea><div class="feedback-actions"><span class="feedback-status" role="status"></span></div></form></div></article>`;
+    card.querySelector('.edit-button').addEventListener('click', startEditing);
     card.querySelector('form').addEventListener('submit', event => { event.preventDefault(); saveCurrent(); });
     if (window.MathJax?.typesetPromise) MathJax.typesetPromise([card]).catch(console.error);
+  }
+
+  async function startEditing() {
+    if (busy || editing || !(await saveCurrent())) return;
+    const item = cards[index];
+    const original = {...item};
+    editing = true;
+    card.innerHTML = `<article class="card edit-card"><div class="card-meta"><strong>Edit ${escapeText(item.ID)}</strong><span>HTML and MathJax are supported</span></div><form id="card-editor">${['Front', 'Back', 'Extra', 'Add reverse', 'Tags'].map(name => `<label>${escapeText(name)}<textarea data-field="${escapeText(name)}" rows="${name === 'Back' ? 10 : name === 'Front' || name === 'Extra' ? 4 : 1}">${escapeText(item[name])}</textarea></label>`).join('')}<div class="editor-actions"><button type="submit">Save card</button><button type="button" id="cancel-edit">Cancel</button><span id="edit-status" role="status"></span></div></form></article>`;
+    previous.disabled = next.disabled = true;
+    search.disabled = modifiedOnly.disabled = clearModified.disabled = true;
+    card.querySelector('#cancel-edit').addEventListener('click', () => { editing = false; search.disabled = modifiedOnly.disabled = clearModified.disabled = false; render(); });
+    card.querySelector('#card-editor').addEventListener('submit', async event => {
+      event.preventDefault();
+      if (busy) return;
+      const updated = {...original};
+      card.querySelectorAll('[data-field]').forEach(input => { updated[input.dataset.field] = input.value; });
+      const status = card.querySelector('#edit-status');
+      busy = true;
+      card.querySelectorAll('button, textarea').forEach(el => { el.disabled = true; });
+      status.textContent = 'Saving…';
+      try {
+        const response = await fetch('/api/cards/' + encodeURIComponent(deck), {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({original, card: updated})});
+        if (!response.ok) throw new Error(await response.text());
+        Object.assign(item, updated);
+        modified.add(item.ID);
+        editing = false;
+        search.disabled = modifiedOnly.disabled = clearModified.disabled = false;
+        render();
+      } catch (error) {
+        status.textContent = `Could not save: ${error.message}`;
+        card.querySelectorAll('button, textarea').forEach(el => { el.disabled = false; });
+      } finally { busy = false; }
+    });
+    card.querySelector('[data-field="Front"]').focus();
   }
 
   async function saveCurrent() {
@@ -78,7 +114,7 @@ async function start() {
   }
 
   async function move(offset) {
-    if (busy || index + offset < 0 || index + offset >= cards.length) return;
+    if (busy || editing || index + offset < 0 || index + offset >= cards.length) return;
     const focusNote = document.activeElement === previous || document.activeElement === next;
     if (!(await saveCurrent())) return;
     index += offset;
@@ -97,7 +133,7 @@ async function start() {
   }
   let filtering = false;
   async function changeFilters() {
-    if (filtering) return;
+    if (filtering || editing) return;
     filtering = true;
     if (busy || !(await saveCurrent())) {
       search.value = appliedSearch;
@@ -129,6 +165,10 @@ async function start() {
   });
   document.addEventListener('keydown', event => {
     const target = event.target;
+    if (editing) {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); card.querySelector('#card-editor')?.requestSubmit(); }
+      return;
+    }
     if (event.key === 'Escape' && target.matches('#review-note')) {
       event.preventDefault();
       target.blur();

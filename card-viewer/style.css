@@ -53,3 +53,9 @@ button:disabled { opacity: .4; cursor: default; }
 .filters button { padding: 0; border: 0; background: transparent; font-size: .8rem; font-weight: 500; text-decoration: underline; }
 .tracking-hint { color: #68778c; font-size: .825rem; margin: 8px 0 0; }
 .tracking-hint:empty { display: none; }
+
+.card-meta .edit-button { padding: 5px 12px; margin-left: auto; }
+.edit-card form { padding: 24px; display: grid; gap: 18px; }
+.edit-card textarea { width: 100%; resize: vertical; font: 0.9rem/1.5 ui-monospace, monospace; padding: 10px 12px; border: 1px solid #cad4e2; border-radius: 7px; }
+.editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#edit-status { color: #a33939; font-size: .875rem; }

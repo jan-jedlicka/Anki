@@ -14,3 +14,5 @@ updated package updates matching notes. The CSV row order determines new-card
 order; existing Anki scheduling is managed by Anki. A nonempty `Add reverse`
 field creates a reverse card. Tags, HTML, and MathJax are preserved.
 
+
+For NMAG111, `anki_identity.json` preserves the note and note type identities from the edited Anki package. Keep this file when rebuilding the deck; new cards receive stable identities from their card IDs. When importing over the edited package, choose “Always” for updating existing notes and note types so the corrections and styling are applied even if the collection has newer timestamps. Importing an updated package does not delete notes already in a collection.

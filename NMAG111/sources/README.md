@@ -23,3 +23,5 @@ Lokální výběr ověřený 8. 12. 2026, pro kurz 2026/27. Původní web: https
 Dne 10. 12. 2026 byly karty omezeny na text výslovně označený ve skriptech jako definice nebo věta a na důkazy těchto vět uvedené ve skriptech. Podrobnosti, seznam dosud nepokrytých částí a vyřazená ID jsou v `../coverage.md`. Počet karet a popisy předchozích verzí balíčku v tomto souboru nejsou aktuálním přehledem.
 
 Dne 12. 12. 2026 byly znovu ověřeny [oficiální požadavky ke zkoušce](https://www.karlin.mff.cuni.cz/~stovicek/index.php/cs/2627zs-nmag111-pozadavky), naposledy aktualizované 7. 11. 2026. Výsledek semestrální revize je v `../coverage.md`; historický výběr pouze definic a vět již neplatí.
+
+Schémata v `images/` jsou vlastní ilustrace úplného vzoru a skládání zobrazení podle definic 1.24 a 1.27 ve skriptech.
